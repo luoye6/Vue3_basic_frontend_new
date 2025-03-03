@@ -10,9 +10,13 @@
         </div>
       </div>
       <h1 class="post-title">{{ post.title }}</h1>
-      <div class="post-body">
-        {{ post.content }}
-      </div>
+      <MdPreview
+        class="post-body"
+        editor-id="mdPreview"
+        :modelValue="post.content"
+        previewTheme="github"
+        showCodeRowNumber
+      />
 
       <!-- 分割线 -->
       <el-divider />
@@ -112,6 +116,7 @@ import { ElMessage } from "element-plus";
 import { doThumbUsingPost } from "@/api/postThumbController";
 import QRCodeVue3 from "qrcode-vue3";
 import useClipboard from "vue-clipboard3";
+import { MdPreview } from "md-editor-v3";
 // 获取路由参数
 const route = useRoute();
 const postId = route.params.id;

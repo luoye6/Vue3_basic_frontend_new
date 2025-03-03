@@ -21,6 +21,7 @@
     "core-js": "^3.8.3",
     "echarts": "^5.4.2",
     "md-editor-v3": "^4.8.1",
+    "mitt": "^3.0.1",
     "nprogress": "^0.2.0",
     "pinia": "^2.1.4",
     "qrcode-vue3": "^1.7.1",
