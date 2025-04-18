@@ -24,12 +24,12 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-button type="primary" @click="handleSubmit" class="small-button"
-              >提交
+            >提交
             </el-button>
           </el-col>
           <el-col :span="12">
             <el-button @click="handleReset" class="small-button"
-              >重置
+            >重置
             </el-button>
           </el-col>
         </el-row>
@@ -44,6 +44,7 @@ import { MdEditor } from "md-editor-v3";
 import "md-editor-v3/lib/style.css";
 import { ElMessage } from "element-plus";
 import { addPostUsingPost } from "@/api/postController";
+import eventBus from "@/utils/eventBus";
 
 // 表单数据
 const editForm = ref({
@@ -79,6 +80,8 @@ const handleSubmit = async () => {
       duration: 1000,
       message: "发帖成功"
     });
+    // 触发事件，通知 PostList 刷新数据
+    eventBus.emit("refresh-post-list");
   } catch (error) {
     ElMessage.error("发帖失败，请稍后重试");
   }

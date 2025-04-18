@@ -22,7 +22,11 @@
       >
         <el-table-column prop="id" label="ID"></el-table-column>
         <el-table-column prop="noticeTitle" label="标题"></el-table-column>
-        <el-table-column prop="noticeContent" label="公告"></el-table-column>
+        <el-table-column
+          prop="noticeContent"
+          label="公告"
+          show-overflow-tooltip
+        ></el-table-column>
         <el-table-column prop="createTime" label="发布日期"></el-table-column>
         <el-table-column label="操作">
           <template #default="{ row }">

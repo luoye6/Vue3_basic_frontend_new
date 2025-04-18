@@ -20,7 +20,7 @@
             <p>{{ item.noticeTitle }} {{ item.createTime }}</p>
           </div>
           <div class="banner-main-item-main">
-            <p>{{ item.noticeContent }}</p>
+            <p class="content-text">{{ item.noticeContent }}</p>
           </div>
         </div>
       </div>
@@ -35,7 +35,7 @@ import { ElMessage } from "element-plus";
 
 // 初始化数据
 const text = ref(
-  "智能 AI 编程面试刷题平台公告栏,记得查收公告呀!小项目请勿恶意攻击,谢谢"
+  "智能 AI 患者就医平台公告栏,记得查收公告呀!小项目请勿恶意攻击,谢谢"
 );
 const noticeList = ref([]);
 const loading = ref(true);
@@ -140,7 +140,7 @@ onMounted(() => {
 
 .banner-main-item {
   width: 80%;
-  height: 120px;
+  min-height: 120px; /* 改为min-height以适应内容高度 */
 
   .banner-main-item-header {
     width: 100%;
@@ -158,14 +158,18 @@ onMounted(() => {
 
   .banner-main-item-main {
     width: 100%;
-    height: 70px;
+    min-height: 70px; /* 改为min-height以适应内容高度 */
     background-color: white;
     border: 1px solid skyblue;
     box-sizing: border-box;
-    text-align: center;
+    padding: 10px; /* 添加内边距 */
+    word-break: break-word; /* 自动换行 */
+    white-space: pre-wrap; /* 保留换行符和空格 */
 
-    p {
-      line-height: 70px;
+    .content-text {
+      line-height: 1.5; /* 调整行高 */
+      margin: 0; /* 移除默认外边距 */
+      text-align: left; /* 左对齐 */
     }
   }
 }

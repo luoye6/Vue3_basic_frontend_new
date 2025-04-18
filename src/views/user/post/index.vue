@@ -109,13 +109,14 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import { Promotion, Search, Star, Back } from "@element-plus/icons-vue";
 import { ElButton, ElMessage, ElPagination } from "element-plus";
 import { listPostVoByPageUsingPost } from "@/api/postController";
 import AddPost from "@/components/AddPost/index.vue";
 import "@/assets/icons/dianzan.svg";
 import { useRouter } from "vue-router";
+import eventBus from "@/utils/eventBus";
 
 // 搜索文本
 const searchText = ref("");
@@ -177,6 +178,10 @@ const handleSizeChange = (val: number) => {
 // 初始化加载帖子列表
 onMounted(() => {
   getPostList();
+  eventBus.on("refresh-post-list", getPostList); // 监听事件
+});
+onUnmounted(() => {
+  eventBus.off("refresh-post-list", getPostList); // 组件卸载时移除监听
 });
 
 // 工具函数：截断内容
