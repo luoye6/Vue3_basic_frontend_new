@@ -24,12 +24,12 @@
         <el-row :gutter="20">
           <el-col :span="12">
             <el-button type="primary" @click="handleSubmit" class="small-button"
-            >提交
+              >提交
             </el-button>
           </el-col>
           <el-col :span="12">
             <el-button @click="handleReset" class="small-button"
-            >重置
+              >重置
             </el-button>
           </el-col>
         </el-row>
